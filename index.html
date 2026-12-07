@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melofind — Find your people. Create your sound.</title>
+<style>
+:root{
+  --bg:#fbf7ff;--surface:#ffffff;--surface2:#f4eaff;--text:#3b1647;--muted:#7e6787;
+  --line:#ead9f2;--purple:#7c32c4;--purple2:#a144d4;--pink:#e5388b;--berry:#be257c;
+  --green-bg:#e5f8ef;--green-text:#1c855e;--shadow:0 12px 36px rgba(119,45,143,.09)
+}
+[data-theme="dark"]{
+  --bg:#150e1d;--surface:#21142b;--surface2:#311d3d;--text:#f8eaff;--muted:#bba2c4;
+  --line:#442c4b;--purple:#be74ee;--purple2:#9e53d6;--pink:#ff5ea8;--berry:#ea5cb8;
+  --green-bg:#16382b;--green-text:#5ce0ad;--shadow:0 14px 40px rgba(0,0,0,.32)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;padding-bottom:30px}
+
+/* Header */
+.topbar{height:74px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:23px;letter-spacing:-1px;cursor:pointer}
+.brandword{background:linear-gradient(100deg,var(--purple),var(--berry),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7836c7 0%,#b33bc0 55%,#ef4b9b 100%);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 6px 16px rgba(174,55,176,.25)}
+.nav{display:flex;gap:6px}
+.nav button,.iconbtn{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:12px;font-weight:650;transition:.15s}
+.nav button.active,.nav button:hover{background:var(--surface2);color:var(--purple)}
+.actions{display:flex;align-items:center;gap:8px}
+.iconbtn{background:var(--surface2);color:var(--text);font-size:16px;padding:9px 12px}
+.lang{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:8px 10px;border-radius:10px;font-weight:600}
+
+/* Layout & Hero */
+.container{max-width:1180px;margin:auto;padding:30px 22px 60px}
+.hero{background:linear-gradient(115deg,#632bb3 0%,#8f36c7 50%,#d63996 100%);border-radius:26px;padding:38px 42px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"♫";position:absolute;right:7%;top:-48px;font-size:250px;opacity:.12;font-weight:900;transform:rotate(12deg);pointer-events:none}
+.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:800;opacity:.85}
+.hero h1{font-size:clamp(30px,4.5vw,50px);line-height:1.08;max-width:650px;margin:12px 0}
+.hero p{font-size:15.5px;max-width:540px;line-height:1.6;opacity:.92;margin-bottom:22px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .primary{background:white;color:#6437c4;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.hero .hero-ghost{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(4px)}
+
+/* Buttons & Controls */
+.primary,.secondary,.ghost,.hero-ghost{border:0;border-radius:12px;padding:11px 17px;font-weight:700;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.primary{background:linear-gradient(120deg,var(--purple),var(--pink));color:white;box-shadow:0 7px 18px rgba(128,81,232,.22)}
+.primary:hover{opacity:.93;transform:translateY(-1px)}
+.secondary{background:var(--surface2);color:var(--purple)}
+.secondary:hover{filter:brightness(.96)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.ghost:hover{background:var(--surface2)}
+
+/* Section Header & Toolbar */
+.sectionhead{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:32px 0 18px}
+.sectionhead h2{font-size:24px;margin:0;letter-spacing:-.5px}
+.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.stats-bar{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+.toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:10px;background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:22px}
+.field{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);outline:none;font-size:14px}
+.field:focus{border-color:var(--purple)}
+
+/* Musician Cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column}
+.person:hover{transform:translateY(-3px)}
+.personhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.person-info{display:flex;align-items:center;gap:12px}
+.avatar{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:white;font-weight:850;font-size:18px;background:linear-gradient(135deg,#8c64ed,#ec599c);flex:none}
+.avatar.alt{background:linear-gradient(135deg,#259e98,#646fd6)}
+.avatar.gold{background:linear-gradient(135deg,#d68638,#d94b7f)}
+.person h3{font-size:16px;margin:0 0 3px}
+.muted{color:var(--muted);font-size:12.5px}
+.fav-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:none}
+.fav-btn.saved{color:#e5388b;border-color:#f3b8d6;background:var(--surface2)}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:var(--surface2);color:var(--berry);font-weight:700}
+.tag.level{background:var(--bg);border:1px solid var(--line);color:var(--text)}
+.person p{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0 0 14px;flex-grow:1}
+
+/* Mini Audio Demo Bar */
+.demo-track{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:14px;gap:10px}
+.play-btn{width:30px;height:30px;border-radius:50%;border:0;background:var(--purple);color:white;display:grid;place-items:center;font-size:12px;flex:none}
+.play-btn.playing{background:var(--pink);animation:pulse 1s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.track-meta{flex:1;min-width:0}
+.track-title{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-sub{font-size:11px;color:var(--muted)}
+
+.cardfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+.pill{font-size:11px;color:var(--green-text);background:var(--green-bg);border-radius:20px;padding:5px 9px;font-weight:700}
+.empty{padding:45px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:18px;color:var(--muted);grid-column:1/-1}
+
+/* Posts & Events Grids */
+.postgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+.post-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.post h3{margin:6px 0 8px;font-size:18px}
+.post p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.postmeta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.event-badge{background:linear-gradient(120deg,var(--purple),var(--pink));color:white;font-size:11px;font-weight:750;padding:5px 10px;border-radius:20px}
+
+/* Modals */
+.modalback{position:fixed;inset:0;background:rgba(16,11,32,.68);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+.modalback.show{display:flex}
+.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modalhead h2{margin:0;font-size:21px}
+.close{border:0;background:var(--surface2);color:var(--text);width:34px;height:34px;border-radius:10px;font-size:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgroup{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.formgroup label{font-size:12px;color:var(--muted);font-weight:750}
+.formgroup textarea{min-height:85px;resize:vertical}
+.profiletop{display:flex;gap:16px;align-items:center}
+.profiletop .avatar{width:72px;height:72px;font-size:24px}
+.profiledetails{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.detail{background:var(--surface2);border-radius:13px;padding:12px;font-size:14px}
+.detail small{display:block;color:var(--muted);margin-bottom:4px;font-size:11.5px}
+
+/* Mobile Bottom Nav & Toast */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding:8px 12px;z-index:25;justify-content:space-around}
+.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:8px 12px;border-radius:10px}
+.mobile-nav button.active{background:var(--surface2);color:var(--purple)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#241d3d;color:white;padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:50;font-size:13.5px;font-weight:600}
+.footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 10px 10px}
+
+@media(max-width:960px){
+  .toolbar{grid-template-columns:1fr 1fr}
+  .toolbar .field:first-child{grid-column:1/-1}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .nav{display:none}
+  .mobile-nav{display:flex}
+  .app{padding-bottom:65px}
+  .toast{bottom:74px}
+}
+@media(max-width:560px){
+  .topbar{padding:0 14px;height:64px}
+  .brand{font-size:20px}
+  .container{padding:20px 14px 40px}
+  .hero{padding:26px 22px}
+  .hero:after{right:-20px;font-size:170px}
+  .cards,.postgrid{grid-template-columns:1fr}
+  .toolbar{grid-template-columns:1fr}
+  .toolbar .field:first-child{grid-column:auto}
+  .sectionhead{align-items:flex-start;flex-direction:column}
+  .formgrid,.profiledetails{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-theme="light">
+  <header class="topbar">
+    <div class="brand" onclick="goPage('discover')">
+      <div class="logo">♫</div>
+      <span class="brandword">melofind</span>
+    </div>
+    <nav class="nav" id="desktopNav">
+      <button class="active" data-page="discover" data-i="navDiscover">Музыканты</button>
+      <button data-page="bands" data-i="navBands">Ищу группу</button>
+      <button data-page="events" data-i="navEvents">Афиши</button>
+    </nav>
+    <div class="actions">
+      <select class="lang" id="language" aria-label="Language">
+        <option value="ru">RU</option>
+        <option value="kz">KZ</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="iconbtn" id="themeBtn" title="Toggle theme">☾</button>
+      <button class="primary" id="createBtn" data-i="createPost">+ Создать</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" data-i="eyebrow">МУЗЫКАЛЬНОЕ СООБЩЕСТВО КАЗАХСТАНА</div>
+      <h1 data-i="heroTitle">Найди своих людей.<br>Создай своё звучание.</h1>
+      <p data-i="heroText">Единая платформа для музыкантов всех уровней: находи участников в группу, преподавателей по инструментам или артистов на мероприятия.</p>
+      <div class="hero-btns">
+        <button class="primary" id="heroExplore" data-i="explore">Найти музыкантов</button>
+        <button class="hero-ghost" onclick="goPage('events')" data-i="exploreEvents">Смотреть афиши</button>
+      </div>
+    </section>
+
+    <div class="sectionhead">
+      <div>
+        <h2 id="sectionTitle" data-i="discoverTitle">Найти музыкантов</h2>
+        <p id="sectionSub" data-i="discoverSub">Выбирай по городу, инструменту и уровню подготовки.</p>
+      </div>
+      <button class="secondary" id="newPostBtn" data-i="lookingFor">＋ Разместить объявление</button>
+    </div>
+
+    <!-- Страница 1: Музыканты и преподаватели -->
+    <section id="discoverPage">
+      <div class="toolbar">
+        <input class="field" id="search" data-ph="searchPh" placeholder="Имя, инструмент или жанр…">
+        <select class="field" id="city">
+          <option value="" data-i="allCities">Все города</option>
+          <option>Almaty</option>
+          <option>Astana</option>
+          <option>Shymkent</option>
+          <option>Karaganda</option>
+          <option>Aktobe</option>
+        </select>
+        <select class="field" id="instrument">
+          <option value="" data-i="allInstruments">Все инструменты</option>
+          <option>Vocals</option>
+          <option>Guitar</option>
+          <option>Bass</option>
+          <option>Drums</option>
+          <option>Keyboard</option>
+          <option>Violin</option>
+        </select>
+        <select class="field" id="levelFilter">
+          <option value="" data-i="allLevels">Любой уровень</option>
+          <option value="Beginner" data-i="levelBeginner">Начинающий</option>
+          <option value="Intermediate" data-i="levelIntermediate">Любитель</option>
+          <option value="Pro" data-i="levelPro">Профессионал</option>
+        </select>
+        <button class="ghost" id="reset" data-i="reset">Сбросить</button>
+      </div>
+      <div class="stats-bar" id="resultsCount"></div>
+      <div class="cards" id="people"></div>
+    </section>
+
+    <!-- Страница 2: Поиск участников в группу -->
+    <section id="bandsPage" style="display:none">
+      <div class="postgrid" id="posts"></div>
+    </section>
+
+    <!-- Страница 3: Афиши и мероприятия -->
+    <section id="eventsPage" style="display:none">
+      <div class="postgrid" id="eventsList"></div>
+    </section>
+
+    <div class="footer">♫ melofind · <span data-i="footer">Создано для музыкантов и любителей музыки.</span></div>
+  </main>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="active" data-page="discover" data-i="navDiscover">Музыканты</button>
+    <button data-page="bands" data-i="navBands">Ищу группу</button>
+    <button data-page="events" data-i="navEvents">Афиши</button>
+  </nav>
+</div>
+
+<div class="modalback" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const translations = {
+  ru: {
+    navDiscover:"Музыканты", navBands:"Ищу группу", navEvents:"Афиши", createPost:"+ Создать",
+    eyebrow:"МУЗЫКАЛЬНОЕ СООБЩЕСТВО КАЗАХСТАНА",
+    heroTitle:"Найди своих людей.<br>Создай своё звучание.",
+    heroText:"Единая платформа для музыкантов всех уровней: находи участников в группу, преподавателей по инструментам или артистов на мероприятия.",
+    explore:"Найти музыкантов", exploreEvents:"Смотреть афиши",
+    discoverTitle:"Найти музыкантов и наставников", discoverSub:"Фильтруй анкеты по городу, инструменту и уровню подготовки.",
+    lookingFor:"＋ Разместить объявление", searchPh:"Имя, инструмент, жанр или роль…",
+    allCities:"Все города", allInstruments:"Все инструменты", allLevels:"Любой уровень", reset:"Сбросить",
+    footer:"Создано для музыкантов и любителей музыки.", view:"Профиль", contact:"Предложить сотрудничество",
+    online:"Открыт к проектам", noResults:"Ничего не найдено. Попробуй изменить параметры фильтра.",
+    bandTitle:"Объявления о поиске в группу", bandSub:"Присоединяйся к существующим коллективам или собери свой.",
+    eventTitle:"Афиши и поиск музыкантов на события", eventSub:"Концерты, джем-сейшены и коммерческие выступления.",
+    createTitle:"Новое объявление", postType:"Тип объявления", typeBand:"Поиск в группу", typeEvent:"Афиша / Мероприятие",
+    postName:"Заголовок объявления", cityLabel:"Город", instrumentLabel:"Кого ищете",
+    genreLabel:"Жанр музыки", dateLabel:"Дата / Формат (для афиши)", descLabel:"Описание и требования",
+    publish:"Опубликовать", cancel:"Отмена", sent:"Отклик отправлен! Контакты открыты.",
+    published:"Объявление опубликовано и сохранено", profile:"Профиль музыканта",
+    experience:"Опыт игры", about:"О себе и целях", looking:"Ищет", years:"лет", yearOne:"год",
+    levelBeginner:"Начинающий", levelIntermediate:"Любитель", levelPro:"Профессионал",
+    roleBandmate:"Ищет группу", roleTeacher:"Преподаватель", roleSession:"Сессионный музыкант",
+    listenDemo:"Послушать демо", playingDemo:"Воспроизведение...", foundCount:"Найдено анкет:",
+    savedToast:"Добавлено в избранное", removedToast:"Удалено из избранного",
+    respondEvent:"Откликнуться на выступление", contactInfo:"Контакт для связи"
+  },
+  kz: {
+    navDiscover:"Музыканттар", navBands:"Топ іздеу", navEvents:"Афишалар", createPost:"+ Қосу",
+    eyebrow:"ҚАЗАҚСТАННЫҢ МУЗЫКА ҚАУЫМДАСТЫҒЫ",
+    heroTitle:"Өз адамдарыңды тап.<br>Өз үніңді жаса.",
+    heroText:"Барлық деңгейдегі музыканттарға арналған бірыңғай платформа: топқа қатысушыларды, ұстаздарды немесе іс-шараларға әртістерді табыңыз.",
+    explore:"Музыканттарды табу", exploreEvents:"Афишаларды көру",
+    discoverTitle:"Музыканттар мен ұстаздарды табу", discoverSub:"Қала, аспап және тәжірибе деңгейі бойынша сүзгіден өткізіңіз.",
+    lookingFor:"＋ Хабарландыру жариялау", searchPh:"Аты, аспап немесе жанр…",
+    allCities:"Барлық қалалар", allInstruments:"Барлық аспаптар", allLevels:"Барлық деңгей", reset:"Тазарту",
+    footer:"Музыканттар мен музыка әуесқойлары үшін жасалған.", view:"Профиль", contact:"Ынтымақтастық ұсыну",
+    online:"Жобаларға ашық", noResults:"Ештеңе табылмады. Сүзгілерді өзгертіп көріңіз.",
+    bandTitle:"Топқа қатысушылар іздеу", bandSub:"Қолданыстағы топтарға қосылыңыз немесе өз тобыңызды жинаңыз.",
+    eventTitle:"Афишалар және іс-шаралар", eventSub:"Концерттер, джем-сейшндер және мерекелік шаралар.",
+    createTitle:"Жаңа хабарландыру", postType:"Хабарландыру түрі", typeBand:"Топқа іздеу", typeEvent:"Афиша / Іс-шара",
+    postName:"Хабарландыру тақырыбы", cityLabel:"Қала", instrumentLabel:"Кімді іздейсіз",
+    genreLabel:"Музыка жанры", dateLabel:"Күні / Форматы", descLabel:"Сипаттама және талаптар",
+    publish:"Жариялау", cancel:"Болдырмау", sent:"Өтінім жіберілді! Байланыс ашылды.",
+    published:"Хабарландыру жарияланды және сақталды", profile:"Музыкант профилі",
+    experience:"Тәжірибе", about:"Өзі туралы", looking:"Іздейді", years:"жыл", yearOne:"жыл",
+    levelBeginner:"Бастаушы", levelIntermediate:"Әуесқой", levelPro:"Кәсіби",
+    roleBandmate:"Топ іздейді", roleTeacher:"Оқытушы", roleSession:"Сессиялық музыкант",
+    listenDemo:"Демо тыңдау", playingDemo:"Ойнатылуда...", foundCount:"Табылған анкеталар:",
+    savedToast:"Таңдаулыларға қосылды", removedToast:"Таңдаулылардан өшірілді",
+    respondEvent:"Өнер көрсетуге өтінім беру", contactInfo:"Байланыс деректері"
+  },
+  en: {
+    navDiscover:"Musicians", navBands:"Find a band", navEvents:"Events", createPost:"+ Create",
+    eyebrow:"KAZAKHSTAN'S MUSIC COMMUNITY",
+    heroTitle:"Find your people.<br>Create your sound.",
+    heroText:"A unified platform for musicians of all levels: find bandmates, music teachers, or performers for live events.",
+    explore:"Explore musicians", exploreEvents:"View events",
+    discoverTitle:"Discover musicians & mentors", discoverSub:"Filter profiles by city, instrument, and experience level.",
+    lookingFor:"＋ Post a listing", searchPh:"Name, instrument, genre, or role…",
+    allCities:"All cities", allInstruments:"All instruments", allLevels:"Any level", reset:"Reset",
+    footer:"Made for musicians, by music lovers.", view:"Profile", contact:"Send collaboration request",
+    online:"Open to projects", noResults:"No musicians found. Try adjusting your filters.",
+    bandTitle:"Bandmate requests", bandSub:"Join existing bands or assemble your own lineup.",
+    eventTitle:"Event posters & live gigs", eventSub:"Concerts, jam sessions, and commercial bookings.",
+    createTitle:"New listing", postType:"Listing type", typeBand:"Bandmate search", typeEvent:"Event / Gig poster",
+    postName:"Listing title", cityLabel:"City", instrumentLabel:"Instrument / Role needed",
+    genreLabel:"Music genre", dateLabel:"Date / Format (for events)", descLabel:"Description & requirements",
+    publish:"Publish", cancel:"Cancel", sent:"Request sent! Contact details unlocked.",
+    published:"Listing published and saved", profile:"Musician profile",
+    experience:"Experience", about:"About & goals", looking:"Looking for", years:"years", yearOne:"year",
+    levelBeginner:"Beginner", levelIntermediate:"Intermediate", levelPro:"Professional",
+    roleBandmate:"Bandmate", roleTeacher:"Music Teacher", roleSession:"Session Musician",
+    listenDemo:"Listen to demo", playingDemo:"Playing...", foundCount:"Profiles found:",
+    savedToast:"Added to favorites", removedToast:"Removed from favorites",
+    respondEvent:"Apply for gig", contactInfo:"Contact info"
+  }
+};
+
+const people = [
+  {
+    id:1, name:"Алдияр Бакибаев", city:"Almaty", instrument:"Vocals", genre:"Indie / Alternative",
+    level:"Intermediate", roleType:"roleBandmate", years:3, initials:"АБ", color:"",
+    track:"Midnight Rain (Vocal Demo)", notes:[261.63, 329.63, 392.00, 493.88],
+    about:"Вокалист и автор текстов. Ищу гитариста и ударника для записи авторского инди-альбома и выступлений на локальных площадках.",
+    looking:"Гитара, ударные, бас", contact:"@aldiyar_music · +7 (707) 412-88-10"
+  },
+  {
+    id:2, name:"Ералы Аралы", city:"Almaty", instrument:"Guitar", genre:"Rock / Grunge",
+    level:"Pro", roleType:"roleTeacher", years:7, initials:"ЕА", color:"alt",
+    track:"Overdrive Riff #4", notes:[196.00, 233.08, 261.63, 293.66],
+    about:"Сессионный гитарист и преподаватель электрогитары. Помогаю новичкам поставить технику, также открыт к участию в рок-проектах.",
+    looking:"Ученики (базовый/средний уровень), вокалист", contact:"@eraly_guitar · +7 (701) 559-23-41"
+  },
+  {
+    id:3, name:"Полина Смирнова", city:"Astana", instrument:"Drums", genre:"Pop / Funk",
+    level:"Intermediate", roleType:"roleBandmate", years:4, initials:"ПС", color:"gold",
+    track:"Funk Groove 112 BPM", notes:[146.83, 220.00, 293.66, 329.63],
+    about:"Играю на ударных, есть своя репетиционная точка в Астане. Открыта к новым музыкальным экспериментам и коммерческим кавер-бэндам.",
+    looking:"Бас-гитара, клавишные, вокал", contact:"@polina_drums · +7 (777) 890-14-22"
+  },
+  {
+    id:4, name:"Артём Волков", city:"Shymkent", instrument:"Bass", genre:"Jazz / Soul",
+    level:"Pro", roleType:"roleSession", years:8, initials:"АВ", color:"alt",
+    track:"Walking Bass in F", notes:[174.61, 220.00, 261.63, 311.13],
+    about:"Профессиональный бас-гитарист. Ищу джаз- или соул-коллектив с регулярными репетициями и выступлениями на городских фестивалях.",
+    looking:"Клавишные, саксофон, вокал", contact:"@artem_bass · +7 (705) 331-70-09"
+  },
+  {
+    id:5, name:"Мадина Ермек", city:"Almaty", instrument:"Keyboard", genre:"R&B / Neo-soul",
+    level:"Beginner", roleType:"roleBandmate", years:1, initials:"МЕ", color:"",
+    track:"Neo-Soul Chords Sketch", notes:[293.66, 349.23, 440.00, 523.25],
+    about:"Занимаюсь на синтезаторе и фортепиано 1 год. Хочу найти таких же начинающих музыкантов для совместной практики и джемов.",
+    looking:"Начинающая группа, наставник", contact:"@madina_keys · +7 (747) 610-45-98"
+  },
+  {
+    id:6, name:"Ержан Касымов", city:"Karaganda", instrument:"Violin", genre:"Neo-classical / Crossover",
+    level:"Pro", roleType:"roleTeacher", years:9, initials:"ЕК", color:"gold",
+    track:"Electric Violin Etude", notes:[329.63, 392.00, 493.88, 659.25],
+    about:"Академический и электро-скрипач. Преподаю скрипку, а также выступаю в составе струнных квартетов и кроссовер-групп.",
+    looking:"Мероприятия, сессионная запись, ученики", contact:"@yerzhan_violin · +7 (702) 914-33-50"
+  }
+];
+
+const defaultPosts = [
+  {
+    type:"band", title:"Ищем вокалиста в indie-rock группу", city:"Almaty",
+    instrument:"Vocals", genre:"Indie rock", date:"Репетиции 2 раза в неделю",
+    desc:"В составе уже есть соло-гитарист, басист и барабанщик. Ищем вокалиста со своим материалом или желанием писать песни вместе.",
+    author:"Дамир · @damir_band"
+  },
+  {
+    type:"band", title:"Нужен басист для funk / pop кавер-бэнда", city:"Astana",
+    instrument:"Bass", genre:"Funk / Pop", date:"Постоянный состав",
+    desc:"Собираем сыгранный состав для выступлений в заведениях Астаны. Важны чувство ритма, ответственность и наличие инструмента.",
+    author:"Аружан · @aruzhan_music"
+  }
+];
+
+const defaultEvents = [
+  {
+    type:"event", title:"Вечер акустической музыки и открытый микрофон", city:"Almaty",
+    instrument:"Vocals / Guitar", genre:"Acoustic / Indie", date:"20 декабря · 19:00 · Loft Space",
+    desc:"Приглашаем сольных исполнителей и дуэты выступить со своими авторскими треками (сет по 15 минут). Звуковое оборудование предоставляется.",
+    author:"Арт-пространство «Струна» · +7 (707) 200-11-33"
+  },
+  {
+    type:"event", title:"Требуется скрипач или квартет на презентацию", city:"Astana",
+    instrument:"Violin", genre:"Neo-classical / Lounge", date:"24 декабря · 18:30 · Оплата по договору",
+    desc:"Ищем профессиональных струнников для фонового сопровождения вечернего мероприятия (2 блока по 40 минут).",
+    author:"Event Agency Qazaq · +7 (701) 888-42-19"
+  }
+];
+
+// Загрузка сохранённых данных из localStorage
+let listings = JSON.parse(localStorage.getItem("melofind_listings_v1")) || [...defaultPosts, ...defaultEvents];
+let favorites = JSON.parse(localStorage.getItem("melofind_favs_v1")) || [];
+let lang = "ru", page = "discover", activeAudio = null;
+
+const t = k => translations[lang][k] || translations.en[k] || k;
+const app = document.getElementById("app");
+
+function saveState() {
+  localStorage.setItem("melofind_listings_v1", JSON.stringify(listings));
+  localStorage.setItem("melofind_favs_v1", JSON.stringify(favorites));
+}
+
+// Синтез короткого аудио-демо через Web Audio API (работает без внешних mp3)
+function toggleDemo(id, btn) {
+  const person = people.find(p => p.id === id);
+  if (!person) return;
+
+  document.querySelectorAll(".play-btn").forEach(b => {
+    b.classList.remove("playing");
+    b.textContent = "▶";
+  });
+
+  if (activeAudio === id) {
+    activeAudio = null;
+    return;
+  }
+
+  activeAudio = id;
+  btn.classList.add("playing");
+  btn.textContent = "❚❚";
+
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    person.notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = person.instrument === "Guitar" ? "sawtooth" : person.instrument === "Bass" ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.32);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.32 + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.32);
+      osc.stop(ctx.currentTime + idx * 0.32 + 0.31);
+    });
+    setTimeout(() => {
+      if (activeAudio === id) {
+        activeAudio = null;
+        btn.classList.remove("playing");
+        btn.textContent = "▶";
+      }
+    }, person.notes.length * 320);
+  } catch (e) {
+    toast(t("playingDemo"));
+  }
+}
+
+function toggleFav(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(x => x !== id);
+    toast(t("removedToast"));
+  } else {
+    favorites.push(id);
+    toast(t("savedToast"));
+  }
+  saveState();
+  renderPeople();
+}
+
+function renderPeople() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const city = document.getElementById("city").value;
+  const inst = document.getElementById("instrument").value;
+  const lvl = document.getElementById("levelFilter").value;
+
+  const filtered = people.filter(p =>
+    (!q || [p.name, p.instrument, p.genre, p.city, t(p.roleType)].join(" ").toLowerCase().includes(q)) &&
+    (!city || p.city === city) &&
+    (!inst || p.instrument === inst) &&
+    (!lvl || p.level === lvl)
+  );
+
+  document.getElementById("resultsCount").textContent = `${t("foundCount")} ${filtered.length}`;
+
+  document.getElementById("people").innerHTML = filtered.length ? filtered.map(p => {
+    const isFav = favorites.includes(p.id);
+    const lvlLabel = p.level === "Pro" ? t("levelPro") : p.level === "Beginner" ? t("levelBeginner") : t("levelIntermediate");
+    return `
+      <article class="person">
+        <div class="personhead">
+          <div class="person-info">
+            <div class="avatar ${p.color}">${p.initials}</div>
+            <div>
+              <h3>${p.name}</h3>
+              <div class="muted">⌖ ${p.city} · ${t(p.roleType)}</div>
+            </div>
+          </div>
+          <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(${p.id})" title="Favorite">${isFav ? '♥' : '♡'}</button>
+        </div>
+        <div class="tagrow">
+          <span class="tag">${p.instrument}</span>
+          <span class="tag">${p.genre}</span>
+          <span class="tag level">${lvlLabel}</span>
+        </div>
+        <p>${p.about}</p>
+        <div class="demo-track">
+          <button class="play-btn" onclick="toggleDemo(${p.id}, this)">▶</button>
+          <div class="track-meta">
+            <div class="track-title">${p.track}</div>
+            <div class="track-sub">${t("listenDemo")}</div>
+          </div>
+        </div>
+        <div class="cardfoot">
+          <span class="pill">${t("online")}</span>
+          <button class="secondary" onclick="showProfile(${p.id})">${t("view")} →</button>
+        </div>
+      </article>
+    `;
+  }).join("") : `<div class="empty">${t("noResults")}</div>`;
+}
+
+function renderListings() {
+  const bandItems = listings.filter(x => x.type === "band");
+  const eventItems = listings.filter(x => x.type === "event");
+
+  document.getElementById("posts").innerHTML = bandItems.map(p => `
+    <article class="post">
+      <div>
+        <div class="post-top">
+          <span class="tag">${p.genre}</span>
+          <span class="muted">⌖ ${p.city}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <div class="postmeta">
+          <span>♫ ${p.instrument}</span>
+          <span>• ${p.date || ""}</span>
+        </div>
+        <p>${p.desc}</p>
+      </div>
+      <div class="cardfoot">
+        <span class="muted">${p.author}</span>
+        <button class="secondary" onclick="toast('${t("sent")}')">${t("contact")} →</button>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("eventsList").innerHTML = eventItems.map(e => `
+    <article class="post">
+      <div>
+        <div class="post-top">
+          <span class="event-badge">${e.date || "Event"}</span>
+          <span class="muted">⌖ ${e.city}</span>
+        </div>
+        <h3>${e.title}</h3>
+        <div class="postmeta">
+          <span>♫ ${e.instrument}</span>
+          <span>• ${e.genre}</span>
+        </div>
+        <p>${e.desc}</p>
+      </div>
+      <div class="cardfoot">
+        <span class="muted">${e.author}</span>
+        <button class="primary" onclick="toast('${t("sent")}')">${t("respondEvent")}</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function showProfile(id) {
+  const p = people.find(x => x.id === id);
+  const lvlLabel = p.level === "Pro" ? t("levelPro") : p.level === "Beginner" ? t("levelBeginner") : t("levelIntermediate");
+  const yrWord = p.years === 1 ? t("yearOne") : t("years");
+  document.getElementById("modal").innerHTML = `
+    <div class="modalhead">
+      <h2>${t("profile")}</h2>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <div class="profiletop">
+      <div class="avatar ${p.color}">${p.initials}</div>
+      <div>
+        <h2 style="margin:0 0 5px">${p.name}</h2>
+        <div class="muted">⌖ ${p.city} · ${p.instrument} · ${t(p.roleType)}</div>
+        <div class="tagrow" style="margin:8px 0 0"><span class="tag">${p.genre}</span></div>
+      </div>
+    </div>
+    <div class="profiledetails">
+      <div class="detail"><small>${t("experience")}</small><b>${p.years} ${yrWord}</b></div>
+      <div class="detail"><small>Level</small><b>${lvlLabel}</b></div>
+      <div class="detail" style="grid-column:1/-1"><small>${t("about")}</small>${p.about}</div>
+      <div class="detail" style="grid-column:1/-1"><small>${t("looking")}</small>${p.looking}</div>
+      <div class="detail" style="grid-column:1/-1"><small>${t("contactInfo")}</small><b>${p.contact}</b></div>
+    </div>
+    <button class="primary" style="width:100%" onclick="toast('${t("sent")}');closeModal()">${t("contact")}</button>
+  `;
+  openModal();
+}
+
+function openCreate() {
+  document.getElementById("modal").innerHTML = `
+    <div class="modalhead">
+      <h2>${t("createTitle")}</h2>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <form id="postForm">
+      <div class="formgroup">
+        <label>${t("postType")} *</label>
+        <select class="field" name="type" required>
+          <option value="band">${t("typeBand")}</option>
+          <option value="event">${t("typeEvent")}</option>
+        </select>
+      </div>
+      <div class="formgroup">
+        <label>${t("postName")} *</label>
+        <input class="field" name="title" required placeholder="Например: Ищем барабанщика / Джазовый вечер">
+      </div>
+      <div class="formgrid">
+        <div class="formgroup">
+          <label>${t("cityLabel")} *</label>
+          <select class="field" name="city" required>
+            <option value="">—</option>
+            <option>Almaty</option><option>Astana</option><option>Shymkent</option><option>Karaganda</option><option>Aktobe</option>
+          </select>
+        </div>
+        <div class="formgroup">
+          <label>${t("instrumentLabel")} *</label>
+          <select class="field" name="instrument" required>
+            <option value="">—</option>
+            <option>Vocals</option><option>Guitar</option><option>Bass</option><option>Drums</option><option>Keyboard</option><option>Violin</option>
+          </select>
+        </div>
+      </div>
+      <div class="formgrid">
+        <div class="formgroup">
+          <label>${t("genreLabel")}</label>
+          <input class="field" name="genre" placeholder="Indie rock, Jazz…">
+        </div>
+        <div class="formgroup">
+          <label>${t("dateLabel")}</label>
+          <input class="field" name="date" placeholder="25 дек / 2 раза в неделю">
+        </div>
+      </div>
+      <div class="formgroup">
+        <label>${t("descLabel")}</label>
+        <textarea class="field" name="desc" placeholder="Опишите проект, репертуар или условия выступления…"></textarea>
+      </div>
+      <div style="display:flex;gap:9px;justify-content:flex-end">
+        <button type="button" class="ghost" onclick="closeModal()">${t("cancel")}</button>
+        <button class="primary" type="submit">${t("publish")}</button>
+      </div>
+    </form>
+  `;
+  openModal();
+
+  document.getElementById("postForm").onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const type = f.get("type");
+    listings.unshift({
+      type: type,
+      title: f.get("title"),
+      city: f.get("city"),
+      instrument: f.get("instrument"),
+      genre: f.get("genre") || "Music",
+      date: f.get("date") || "",
+      desc: f.get("desc") || "",
+      author: "Вы · @melofind_user"
+    });
+    saveState();
+    closeModal();
+    renderListings();
+    goPage(type === "event" ? "events" : "bands");
+    toast(t("published"));
+  };
+}
+
+function openModal() { document.getElementById("modalBack").classList.add("show"); }
+function closeModal() { document.getElementById("modalBack").classList.remove("show"); }
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.style.display = "none", 2600);
+}
+
+function goPage(p) {
+  page = p;
+  document.getElementById("discoverPage").style.display = p === "discover" ? "block" : "none";
+  document.getElementById("bandsPage").style.display = p === "bands" ? "block" : "none";
+  document.getElementById("eventsPage").style.display = p === "events" ? "block" : "none";
+
+  const titles = {
+    discover: [t("discoverTitle"), t("discoverSub")],
+    bands: [t("bandTitle"), t("bandSub")],
+    events: [t("eventTitle"), t("eventSub")]
+  };
+  document.getElementById("sectionTitle").textContent = titles[p][0];
+  document.getElementById("sectionSub").textContent = titles[p][1];
+
+  document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === p));
+}
+
+function setLanguage(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const key = el.dataset.i;
+    if (translations[l][key]) el.innerHTML = translations[l][key];
+  });
+  document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = t(el.dataset.ph));
+  document.getElementById("city").options[0].text = t("allCities");
+  document.getElementById("instrument").options[0].text = t("allInstruments");
+  document.getElementById("levelFilter").options[0].text = t("allLevels");
+  document.getElementById("levelFilter").options[1].text = t("levelBeginner");
+  document.getElementById("levelFilter").options[2].text = t("levelIntermediate");
+  document.getElementById("levelFilter").options[3].text = t("levelPro");
+  goPage(page);
+  renderPeople();
+  renderListings();
+}
+
+document.getElementById("language").onchange = e => setLanguage(e.target.value);
+document.getElementById("themeBtn").onclick = () => {
+  const dark = app.dataset.theme !== "dark";
+  app.dataset.theme = dark ? "dark" : "light";
+  document.getElementById("themeBtn").textContent = dark ? "☀" : "☾";
+};
+document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => goPage(b.dataset.page));
+document.getElementById("createBtn").onclick = openCreate;
+document.getElementById("newPostBtn").onclick = openCreate;
+document.getElementById("heroExplore").onclick = () => {
+  goPage("discover");
+  document.getElementById("search").focus();
+  window.scrollTo({ top: 460, behavior: "smooth" });
+};
+["search", "city", "instrument", "levelFilter"].forEach(id => {
+  document.getElementById(id).addEventListener(id === "search" ? "input" : "change", renderPeople);
+});
+document.getElementById("reset").onclick = () => {
+  document.getElementById("search").value = "";
+  document.getElementById("city").value = "";
+  document.getElementById("instrument").value = "";
+  document.getElementById("levelFilter").value = "";
+  renderPeople();
+};
+document.getElementById("modalBack").onclick = e => { if (e.target.id === "modalBack") closeModal(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+renderPeople();
+renderListings();
+</script>
+</body>
+</html>
