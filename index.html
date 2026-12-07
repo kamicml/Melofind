@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -159,46 +159,46 @@ button{cursor:pointer}
       <span class="brandword">melofind</span>
     </div>
     <nav class="nav" id="desktopNav">
-      <button class="active" data-page="discover" data-i="navDiscover">Музыканты</button>
-      <button data-page="bands" data-i="navBands">Ищу группу</button>
-      <button data-page="events" data-i="navEvents">Афиши</button>
+      <button class="active" data-page="discover" data-i="navDiscover">Musicians</button>
+      <button data-page="bands" data-i="navBands">Find a band</button>
+      <button data-page="events" data-i="navEvents">Events</button>
     </nav>
     <div class="actions">
       <select class="lang" id="language" aria-label="Language">
+        <option value="en" selected>EN</option>
         <option value="ru">RU</option>
         <option value="kz">KZ</option>
-        <option value="en">EN</option>
       </select>
       <button class="iconbtn" id="themeBtn" title="Toggle theme">☾</button>
-      <button class="primary" id="createBtn" data-i="createPost">+ Создать</button>
+      <button class="primary" id="createBtn" data-i="createPost">+ Create</button>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow" data-i="eyebrow">МУЗЫКАЛЬНОЕ СООБЩЕСТВО КАЗАХСТАНА</div>
-      <h1 data-i="heroTitle">Найди своих людей.<br>Создай своё звучание.</h1>
-      <p data-i="heroText">Единая платформа для музыкантов всех уровней: находи участников в группу, преподавателей по инструментам или артистов на мероприятия.</p>
+      <div class="eyebrow" data-i="eyebrow">KAZAKHSTAN'S MUSIC COMMUNITY</div>
+      <h1 data-i="heroTitle">Find your people.<br>Create your sound.</h1>
+      <p data-i="heroText">A unified platform for musicians of all levels: find bandmates, music teachers, or performers for live events.</p>
       <div class="hero-btns">
-        <button class="primary" id="heroExplore" data-i="explore">Найти музыкантов</button>
-        <button class="hero-ghost" onclick="goPage('events')" data-i="exploreEvents">Смотреть афиши</button>
+        <button class="primary" id="heroExplore" data-i="explore">Explore musicians</button>
+        <button class="hero-ghost" onclick="goPage('events')" data-i="exploreEvents">View events</button>
       </div>
     </section>
 
     <div class="sectionhead">
       <div>
-        <h2 id="sectionTitle" data-i="discoverTitle">Найти музыкантов</h2>
-        <p id="sectionSub" data-i="discoverSub">Выбирай по городу, инструменту и уровню подготовки.</p>
+        <h2 id="sectionTitle" data-i="discoverTitle">Discover musicians & mentors</h2>
+        <p id="sectionSub" data-i="discoverSub">Filter profiles by city, instrument, and experience level.</p>
       </div>
-      <button class="secondary" id="newPostBtn" data-i="lookingFor">＋ Разместить объявление</button>
+      <button class="secondary" id="newPostBtn" data-i="lookingFor">＋ Post a listing</button>
     </div>
 
-    <!-- Страница 1: Музыканты и преподаватели -->
+    <!-- Page 1: Musicians & Mentors -->
     <section id="discoverPage">
       <div class="toolbar">
-        <input class="field" id="search" data-ph="searchPh" placeholder="Имя, инструмент или жанр…">
+        <input class="field" id="search" data-ph="searchPh" placeholder="Name, instrument, genre, or role…">
         <select class="field" id="city">
-          <option value="" data-i="allCities">Все города</option>
+          <option value="" data-i="allCities">All cities</option>
           <option>Almaty</option>
           <option>Astana</option>
           <option>Shymkent</option>
@@ -206,7 +206,7 @@ button{cursor:pointer}
           <option>Aktobe</option>
         </select>
         <select class="field" id="instrument">
-          <option value="" data-i="allInstruments">Все инструменты</option>
+          <option value="" data-i="allInstruments">All instruments</option>
           <option>Vocals</option>
           <option>Guitar</option>
           <option>Bass</option>
@@ -215,34 +215,34 @@ button{cursor:pointer}
           <option>Violin</option>
         </select>
         <select class="field" id="levelFilter">
-          <option value="" data-i="allLevels">Любой уровень</option>
-          <option value="Beginner" data-i="levelBeginner">Начинающий</option>
-          <option value="Intermediate" data-i="levelIntermediate">Любитель</option>
-          <option value="Pro" data-i="levelPro">Профессионал</option>
+          <option value="" data-i="allLevels">Any level</option>
+          <option value="Beginner" data-i="levelBeginner">Beginner</option>
+          <option value="Intermediate" data-i="levelIntermediate">Intermediate</option>
+          <option value="Pro" data-i="levelPro">Professional</option>
         </select>
-        <button class="ghost" id="reset" data-i="reset">Сбросить</button>
+        <button class="ghost" id="reset" data-i="reset">Reset</button>
       </div>
       <div class="stats-bar" id="resultsCount"></div>
       <div class="cards" id="people"></div>
     </section>
 
-    <!-- Страница 2: Поиск участников в группу -->
+    <!-- Page 2: Find a Band -->
     <section id="bandsPage" style="display:none">
       <div class="postgrid" id="posts"></div>
     </section>
 
-    <!-- Страница 3: Афиши и мероприятия -->
+    <!-- Page 3: Events & Gigs -->
     <section id="eventsPage" style="display:none">
       <div class="postgrid" id="eventsList"></div>
     </section>
 
-    <div class="footer">♫ melofind · <span data-i="footer">Создано для музыкантов и любителей музыки.</span></div>
+    <div class="footer">♫ melofind · <span data-i="footer">Made for musicians, by music lovers.</span></div>
   </main>
 
   <nav class="mobile-nav" id="mobileNav">
-    <button class="active" data-page="discover" data-i="navDiscover">Музыканты</button>
-    <button data-page="bands" data-i="navBands">Ищу группу</button>
-    <button data-page="events" data-i="navEvents">Афиши</button>
+    <button class="active" data-page="discover" data-i="navDiscover">Musicians</button>
+    <button data-page="bands" data-i="navBands">Find a band</button>
+    <button data-page="events" data-i="navEvents">Events</button>
   </nav>
 </div>
 
@@ -251,6 +251,34 @@ button{cursor:pointer}
 
 <script>
 const translations = {
+  en: {
+    navDiscover:"Musicians", navBands:"Find a band", navEvents:"Events", createPost:"+ Create",
+    eyebrow:"KAZAKHSTAN'S MUSIC COMMUNITY",
+    heroTitle:"Find your people.<br>Create your sound.",
+    heroText:"A unified platform for musicians of all levels: find bandmates, music teachers, or performers for live events.",
+    explore:"Explore musicians", exploreEvents:"View events",
+    discoverTitle:"Discover musicians & mentors", discoverSub:"Filter profiles by city, instrument, and experience level.",
+    lookingFor:"＋ Post a listing", searchPh:"Name, instrument, genre, or role…",
+    allCities:"All cities", allInstruments:"All instruments", allLevels:"Any level", reset:"Reset",
+    footer:"Made for musicians, by music lovers.", view:"Profile", contact:"Send collaboration request",
+    online:"Open to projects", noResults:"No musicians found. Try adjusting your filters.",
+    bandTitle:"Bandmate requests", bandSub:"Join existing bands or assemble your own lineup.",
+    eventTitle:"Event posters & live gigs", eventSub:"Concerts, jam sessions, and commercial bookings.",
+    createTitle:"New listing", postType:"Listing type", typeBand:"Bandmate search", typeEvent:"Event / Gig poster",
+    postName:"Listing title", postNamePh:"e.g., Looking for a drummer / Jazz night gig",
+    cityLabel:"City", instrumentLabel:"Instrument / Role needed",
+    genreLabel:"Music genre", genrePh:"Indie rock, Jazz…",
+    dateLabel:"Date / Schedule", datePh:"Dec 25 / Twice a week",
+    descLabel:"Description & requirements", descPh:"Describe your project, repertoire, or gig conditions…",
+    publish:"Publish", cancel:"Cancel", sent:"Request sent! Contact details unlocked.",
+    published:"Listing published and saved", profile:"Musician profile",
+    experience:"Experience", about:"About & goals", looking:"Looking for", years:"years", yearOne:"year",
+    levelBeginner:"Beginner", levelIntermediate:"Intermediate", levelPro:"Professional",
+    roleBandmate:"Bandmate", roleTeacher:"Music Teacher", roleSession:"Session Musician",
+    listenDemo:"Listen to demo", playingDemo:"Playing...", foundCount:"Profiles found:",
+    savedToast:"Added to favorites", removedToast:"Removed from favorites",
+    respondEvent:"Apply for gig", contactInfo:"Contact info"
+  },
   ru: {
     navDiscover:"Музыканты", navBands:"Ищу группу", navEvents:"Афиши", createPost:"+ Создать",
     eyebrow:"МУЗЫКАЛЬНОЕ СООБЩЕСТВО КАЗАХСТАНА",
@@ -265,8 +293,11 @@ const translations = {
     bandTitle:"Объявления о поиске в группу", bandSub:"Присоединяйся к существующим коллективам или собери свой.",
     eventTitle:"Афиши и поиск музыкантов на события", eventSub:"Концерты, джем-сейшены и коммерческие выступления.",
     createTitle:"Новое объявление", postType:"Тип объявления", typeBand:"Поиск в группу", typeEvent:"Афиша / Мероприятие",
-    postName:"Заголовок объявления", cityLabel:"Город", instrumentLabel:"Кого ищете",
-    genreLabel:"Жанр музыки", dateLabel:"Дата / Формат (для афиши)", descLabel:"Описание и требования",
+    postName:"Заголовок объявления", postNamePh:"Например: Ищем барабанщика / Джазовый вечер",
+    cityLabel:"Город", instrumentLabel:"Кого ищете",
+    genreLabel:"Жанр музыки", genrePh:"Indie rock, Jazz…",
+    dateLabel:"Дата / Формат", datePh:"25 дек / 2 раза в неделю",
+    descLabel:"Описание и требования", descPh:"Опишите проект, репертуар или условия выступления…",
     publish:"Опубликовать", cancel:"Отмена", sent:"Отклик отправлен! Контакты открыты.",
     published:"Объявление опубликовано и сохранено", profile:"Профиль музыканта",
     experience:"Опыт игры", about:"О себе и целях", looking:"Ищет", years:"лет", yearOne:"год",
@@ -290,8 +321,11 @@ const translations = {
     bandTitle:"Топқа қатысушылар іздеу", bandSub:"Қолданыстағы топтарға қосылыңыз немесе өз тобыңызды жинаңыз.",
     eventTitle:"Афишалар және іс-шаралар", eventSub:"Концерттер, джем-сейшндер және мерекелік шаралар.",
     createTitle:"Жаңа хабарландыру", postType:"Хабарландыру түрі", typeBand:"Топқа іздеу", typeEvent:"Афиша / Іс-шара",
-    postName:"Хабарландыру тақырыбы", cityLabel:"Қала", instrumentLabel:"Кімді іздейсіз",
-    genreLabel:"Музыка жанры", dateLabel:"Күні / Форматы", descLabel:"Сипаттама және талаптар",
+    postName:"Хабарландыру тақырыбы", postNamePh:"Мысалы: Барабаншы іздейміз",
+    cityLabel:"Қала", instrumentLabel:"Кімді іздейсіз",
+    genreLabel:"Музыка жанры", genrePh:"Indie rock, Jazz…",
+    dateLabel:"Күні / Форматы", datePh:"25 желтоқсан / Аптасына 2 рет",
+    descLabel:"Сипаттама және талаптар", descPh:"Жоба немесе талаптар туралы жазыңыз…",
     publish:"Жариялау", cancel:"Болдырмау", sent:"Өтінім жіберілді! Байланыс ашылды.",
     published:"Хабарландыру жарияланды және сақталды", profile:"Музыкант профилі",
     experience:"Тәжірибе", about:"Өзі туралы", looking:"Іздейді", years:"жыл", yearOne:"жыл",
@@ -300,123 +334,96 @@ const translations = {
     listenDemo:"Демо тыңдау", playingDemo:"Ойнатылуда...", foundCount:"Табылған анкеталар:",
     savedToast:"Таңдаулыларға қосылды", removedToast:"Таңдаулылардан өшірілді",
     respondEvent:"Өнер көрсетуге өтінім беру", contactInfo:"Байланыс деректері"
-  },
-  en: {
-    navDiscover:"Musicians", navBands:"Find a band", navEvents:"Events", createPost:"+ Create",
-    eyebrow:"KAZAKHSTAN'S MUSIC COMMUNITY",
-    heroTitle:"Find your people.<br>Create your sound.",
-    heroText:"A unified platform for musicians of all levels: find bandmates, music teachers, or performers for live events.",
-    explore:"Explore musicians", exploreEvents:"View events",
-    discoverTitle:"Discover musicians & mentors", discoverSub:"Filter profiles by city, instrument, and experience level.",
-    lookingFor:"＋ Post a listing", searchPh:"Name, instrument, genre, or role…",
-    allCities:"All cities", allInstruments:"All instruments", allLevels:"Any level", reset:"Reset",
-    footer:"Made for musicians, by music lovers.", view:"Profile", contact:"Send collaboration request",
-    online:"Open to projects", noResults:"No musicians found. Try adjusting your filters.",
-    bandTitle:"Bandmate requests", bandSub:"Join existing bands or assemble your own lineup.",
-    eventTitle:"Event posters & live gigs", eventSub:"Concerts, jam sessions, and commercial bookings.",
-    createTitle:"New listing", postType:"Listing type", typeBand:"Bandmate search", typeEvent:"Event / Gig poster",
-    postName:"Listing title", cityLabel:"City", instrumentLabel:"Instrument / Role needed",
-    genreLabel:"Music genre", dateLabel:"Date / Format (for events)", descLabel:"Description & requirements",
-    publish:"Publish", cancel:"Cancel", sent:"Request sent! Contact details unlocked.",
-    published:"Listing published and saved", profile:"Musician profile",
-    experience:"Experience", about:"About & goals", looking:"Looking for", years:"years", yearOne:"year",
-    levelBeginner:"Beginner", levelIntermediate:"Intermediate", levelPro:"Professional",
-    roleBandmate:"Bandmate", roleTeacher:"Music Teacher", roleSession:"Session Musician",
-    listenDemo:"Listen to demo", playingDemo:"Playing...", foundCount:"Profiles found:",
-    savedToast:"Added to favorites", removedToast:"Removed from favorites",
-    respondEvent:"Apply for gig", contactInfo:"Contact info"
   }
 };
 
 const people = [
   {
-    id:1, name:"Алдияр Бакибаев", city:"Almaty", instrument:"Vocals", genre:"Indie / Alternative",
-    level:"Intermediate", roleType:"roleBandmate", years:3, initials:"АБ", color:"",
+    id:1, name:"Aldiyar Bakibayev", city:"Almaty", instrument:"Vocals", genre:"Indie / Alternative",
+    level:"Intermediate", roleType:"roleBandmate", years:3, initials:"AB", color:"",
     track:"Midnight Rain (Vocal Demo)", notes:[261.63, 329.63, 392.00, 493.88],
-    about:"Вокалист и автор текстов. Ищу гитариста и ударника для записи авторского инди-альбома и выступлений на локальных площадках.",
-    looking:"Гитара, ударные, бас", contact:"@aldiyar_music · +7 (707) 412-88-10"
+    about:"Vocalist and songwriter. Looking for a guitarist and drummer to record an original indie EP and perform at local venues.",
+    looking:"Guitar, drums, bass", contact:"@aldiyar_music · +7 (707) 412-88-10"
   },
   {
-    id:2, name:"Ералы Аралы", city:"Almaty", instrument:"Guitar", genre:"Rock / Grunge",
-    level:"Pro", roleType:"roleTeacher", years:7, initials:"ЕА", color:"alt",
+    id:2, name:"Yeraly Araly", city:"Almaty", instrument:"Guitar", genre:"Rock / Grunge",
+    level:"Pro", roleType:"roleTeacher", years:7, initials:"YA", color:"alt",
     track:"Overdrive Riff #4", notes:[196.00, 233.08, 261.63, 293.66],
-    about:"Сессионный гитарист и преподаватель электрогитары. Помогаю новичкам поставить технику, также открыт к участию в рок-проектах.",
-    looking:"Ученики (базовый/средний уровень), вокалист", contact:"@eraly_guitar · +7 (701) 559-23-41"
+    about:"Session guitarist and electric guitar instructor. Helping beginners build solid technique while staying open to rock collaborations.",
+    looking:"Students (beginner/intermediate), vocalist", contact:"@eraly_guitar · +7 (701) 559-23-41"
   },
   {
-    id:3, name:"Полина Смирнова", city:"Astana", instrument:"Drums", genre:"Pop / Funk",
-    level:"Intermediate", roleType:"roleBandmate", years:4, initials:"ПС", color:"gold",
+    id:3, name:"Polina Smirnova", city:"Astana", instrument:"Drums", genre:"Pop / Funk",
+    level:"Intermediate", roleType:"roleBandmate", years:4, initials:"PS", color:"gold",
     track:"Funk Groove 112 BPM", notes:[146.83, 220.00, 293.66, 329.63],
-    about:"Играю на ударных, есть своя репетиционная точка в Астане. Открыта к новым музыкальным экспериментам и коммерческим кавер-бэндам.",
-    looking:"Бас-гитара, клавишные, вокал", contact:"@polina_drums · +7 (777) 890-14-22"
+    about:"Drummer with access to a private rehearsal studio in Astana. Open to creative original projects and commercial cover bands.",
+    looking:"Bass guitar, keyboards, vocals", contact:"@polina_drums · +7 (777) 890-14-22"
   },
   {
-    id:4, name:"Артём Волков", city:"Shymkent", instrument:"Bass", genre:"Jazz / Soul",
-    level:"Pro", roleType:"roleSession", years:8, initials:"АВ", color:"alt",
+    id:4, name:"Artem Volkov", city:"Shymkent", instrument:"Bass", genre:"Jazz / Soul",
+    level:"Pro", roleType:"roleSession", years:8, initials:"AV", color:"alt",
     track:"Walking Bass in F", notes:[174.61, 220.00, 261.63, 311.13],
-    about:"Профессиональный бас-гитарист. Ищу джаз- или соул-коллектив с регулярными репетициями и выступлениями на городских фестивалях.",
-    looking:"Клавишные, саксофон, вокал", contact:"@artem_bass · +7 (705) 331-70-09"
+    about:"Professional bassist looking for a jazz or neo-soul ensemble with regular rehearsals and live festival gigs.",
+    looking:"Keyboards, saxophone, vocals", contact:"@artem_bass · +7 (705) 331-70-09"
   },
   {
-    id:5, name:"Мадина Ермек", city:"Almaty", instrument:"Keyboard", genre:"R&B / Neo-soul",
-    level:"Beginner", roleType:"roleBandmate", years:1, initials:"МЕ", color:"",
+    id:5, name:"Madina Yermek", city:"Almaty", instrument:"Keyboard", genre:"R&B / Neo-soul",
+    level:"Beginner", roleType:"roleBandmate", years:1, initials:"MY", color:"",
     track:"Neo-Soul Chords Sketch", notes:[293.66, 349.23, 440.00, 523.25],
-    about:"Занимаюсь на синтезаторе и фортепиано 1 год. Хочу найти таких же начинающих музыкантов для совместной практики и джемов.",
-    looking:"Начинающая группа, наставник", contact:"@madina_keys · +7 (747) 610-45-98"
+    about:"Playing synth and piano for 1 year. Looking for fellow beginner musicians to practice together and jam on weekends.",
+    looking:"Beginner-friendly band, mentor", contact:"@madina_keys · +7 (747) 610-45-98"
   },
   {
-    id:6, name:"Ержан Касымов", city:"Karaganda", instrument:"Violin", genre:"Neo-classical / Crossover",
-    level:"Pro", roleType:"roleTeacher", years:9, initials:"ЕК", color:"gold",
+    id:6, name:"Yerzhan Kassymov", city:"Karaganda", instrument:"Violin", genre:"Neo-classical / Crossover",
+    level:"Pro", roleType:"roleTeacher", years:9, initials:"YK", color:"gold",
     track:"Electric Violin Etude", notes:[329.63, 392.00, 493.88, 659.25],
-    about:"Академический и электро-скрипач. Преподаю скрипку, а также выступаю в составе струнных квартетов и кроссовер-групп.",
-    looking:"Мероприятия, сессионная запись, ученики", contact:"@yerzhan_violin · +7 (702) 914-33-50"
+    about:"Classical and electric violinist. Teaching violin privately and performing with string quartets and crossover bands.",
+    looking:"Live events, studio recording, students", contact:"@yerzhan_violin · +7 (702) 914-33-50"
   }
 ];
 
 const defaultPosts = [
   {
-    type:"band", title:"Ищем вокалиста в indie-rock группу", city:"Almaty",
-    instrument:"Vocals", genre:"Indie rock", date:"Репетиции 2 раза в неделю",
-    desc:"В составе уже есть соло-гитарист, басист и барабанщик. Ищем вокалиста со своим материалом или желанием писать песни вместе.",
-    author:"Дамир · @damir_band"
+    type:"band", title:"Looking for a vocalist for an indie-rock band", city:"Almaty",
+    instrument:"Vocals", genre:"Indie rock", date:"Rehearsals twice a week",
+    desc:"We already have a lead guitarist, bassist, and drummer. Looking for a vocalist with original lyrics or a passion for songwriting.",
+    author:"Damir · @damir_band"
   },
   {
-    type:"band", title:"Нужен басист для funk / pop кавер-бэнда", city:"Astana",
-    instrument:"Bass", genre:"Funk / Pop", date:"Постоянный состав",
-    desc:"Собираем сыгранный состав для выступлений в заведениях Астаны. Важны чувство ритма, ответственность и наличие инструмента.",
-    author:"Аружан · @aruzhan_music"
+    type:"band", title:"Bassist needed for funk / pop cover project", city:"Astana",
+    instrument:"Bass", genre:"Funk / Pop", date:"Permanent lineup",
+    desc:"Assembling a tight lineup for live venue gigs in Astana. Groove, reliability, and own gear are essential.",
+    author:"Aruzhan · @aruzhan_music"
   }
 ];
 
 const defaultEvents = [
   {
-    type:"event", title:"Вечер акустической музыки и открытый микрофон", city:"Almaty",
-    instrument:"Vocals / Guitar", genre:"Acoustic / Indie", date:"20 декабря · 19:00 · Loft Space",
-    desc:"Приглашаем сольных исполнителей и дуэты выступить со своими авторскими треками (сет по 15 минут). Звуковое оборудование предоставляется.",
-    author:"Арт-пространство «Струна» · +7 (707) 200-11-33"
+    type:"event", title:"Acoustic Night & Open Mic Showcase", city:"Almaty",
+    instrument:"Vocals / Guitar", genre:"Acoustic / Indie", date:"Dec 20 · 19:00 · Loft Space",
+    desc:"Inviting solo artists and duos to perform original sets (15 mins per act). Full PA system and sound engineer provided.",
+    author:"Struna Art Space · +7 (707) 200-11-33"
   },
   {
-    type:"event", title:"Требуется скрипач или квартет на презентацию", city:"Astana",
-    instrument:"Violin", genre:"Neo-classical / Lounge", date:"24 декабря · 18:30 · Оплата по договору",
-    desc:"Ищем профессиональных струнников для фонового сопровождения вечернего мероприятия (2 блока по 40 минут).",
+    type:"event", title:"Violinist or string quartet for product launch", city:"Astana",
+    instrument:"Violin", genre:"Neo-classical / Lounge", date:"Dec 24 · 18:30 · Paid gig",
+    desc:"Looking for professional string players for ambient background music during an evening corporate showcase (two 40-minute sets).",
     author:"Event Agency Qazaq · +7 (701) 888-42-19"
   }
 ];
 
-// Загрузка сохранённых данных из localStorage
-let listings = JSON.parse(localStorage.getItem("melofind_listings_v1")) || [...defaultPosts, ...defaultEvents];
-let favorites = JSON.parse(localStorage.getItem("melofind_favs_v1")) || [];
-let lang = "ru", page = "discover", activeAudio = null;
+let listings = JSON.parse(localStorage.getItem("melofind_listings_en_v1")) || [...defaultPosts, ...defaultEvents];
+let favorites = JSON.parse(localStorage.getItem("melofind_favs_en_v1")) || [];
+let lang = "en", page = "discover", activeAudio = null;
 
 const t = k => translations[lang][k] || translations.en[k] || k;
 const app = document.getElementById("app");
 
 function saveState() {
-  localStorage.setItem("melofind_listings_v1", JSON.stringify(listings));
-  localStorage.setItem("melofind_favs_v1", JSON.stringify(favorites));
+  localStorage.setItem("melofind_listings_en_v1", JSON.stringify(listings));
+  localStorage.setItem("melofind_favs_en_v1", JSON.stringify(favorites));
 }
 
-// Синтез короткого аудио-демо через Web Audio API (работает без внешних mp3)
 function toggleDemo(id, btn) {
   const person = people.find(p => p.id === id);
   if (!person) return;
@@ -617,7 +624,7 @@ function openCreate() {
       </div>
       <div class="formgroup">
         <label>${t("postName")} *</label>
-        <input class="field" name="title" required placeholder="Например: Ищем барабанщика / Джазовый вечер">
+        <input class="field" name="title" required placeholder="${t("postNamePh")}">
       </div>
       <div class="formgrid">
         <div class="formgroup">
@@ -638,16 +645,16 @@ function openCreate() {
       <div class="formgrid">
         <div class="formgroup">
           <label>${t("genreLabel")}</label>
-          <input class="field" name="genre" placeholder="Indie rock, Jazz…">
+          <input class="field" name="genre" placeholder="${t("genrePh")}">
         </div>
         <div class="formgroup">
           <label>${t("dateLabel")}</label>
-          <input class="field" name="date" placeholder="25 дек / 2 раза в неделю">
+          <input class="field" name="date" placeholder="${t("datePh")}">
         </div>
       </div>
       <div class="formgroup">
         <label>${t("descLabel")}</label>
-        <textarea class="field" name="desc" placeholder="Опишите проект, репертуар или условия выступления…"></textarea>
+        <textarea class="field" name="desc" placeholder="${t("descPh")}"></textarea>
       </div>
       <div style="display:flex;gap:9px;justify-content:flex-end">
         <button type="button" class="ghost" onclick="closeModal()">${t("cancel")}</button>
@@ -669,7 +676,7 @@ function openCreate() {
       genre: f.get("genre") || "Music",
       date: f.get("date") || "",
       desc: f.get("desc") || "",
-      author: "Вы · @melofind_user"
+      author: "You · @melofind_user"
     });
     saveState();
     closeModal();
